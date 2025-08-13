@@ -279,7 +279,15 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         f"📊 <b>Пользователей:</b> {len(user_data)}"
     )
     
-    await update.message.reply_html(welcome_text)
+    # Создаем клавиатуру с основными кнопками
+    keyboard = [
+        [InlineKeyboardButton("📊 Курсы валют", callback_data="rates")],
+        [InlineKeyboardButton("🔔 Подписаться на уведомления", callback_data="subscribe")],
+        [InlineKeyboardButton("🌐 Веб-панель", url="https://telegram-bot-admin-web-production.up.railway.app")]
+    ]
+    reply_markup = InlineKeyboardMarkup(keyboard)
+
+    await update.message.reply_html(welcome_text, reply_markup=reply_markup)
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Команда /help"""
@@ -2378,6 +2386,7 @@ async def settings_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         [InlineKeyboardButton("🔔 Уведомления", callback_data="settings_notifications")],
         [InlineKeyboardButton("📊 Персональные настройки", callback_data="settings_personal")],
         [InlineKeyboardButton("📋 Текущие настройки", callback_data="settings_current")],
+        [InlineKeyboardButton("🌐 Веб-панель", url="https://telegram-bot-admin-web-production.up.railway.app")],
         [InlineKeyboardButton("❌ Закрыть", callback_data="settings_close")]
     ]
     reply_markup = InlineKeyboardMarkup(keyboard)
@@ -2459,6 +2468,7 @@ async def button_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             [InlineKeyboardButton("📊 Персональные настройки", callback_data="settings_personal")],
             [InlineKeyboardButton("📋 Текущие настройки", callback_data="settings_current")],
             [InlineKeyboardButton("❌ Закрыть", callback_data="settings_close")]
+            [InlineKeyboardButton("🌐 Веб-панель", url="https://telegram-bot-admin-web-production.up.railway.app")],
         ]
         reply_markup = InlineKeyboardMarkup(keyboard)
         
